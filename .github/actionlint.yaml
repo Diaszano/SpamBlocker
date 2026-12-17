@@ -1,0 +1,12 @@
+paths:
+  .github/workflows/**/*.{yml,yaml}:
+    ignore:
+      # actionlint's bundled action metadata predates create-github-app-token v3, which added
+      # client-id and made app-id optional (deprecated); the real action.yml accepts client-id
+      - 'input "client-id" is not defined in action "actions/create-github-app-token@v3"'
+      - 'missing input "app-id" which is required by action "actions/create-github-app-token@v3"'
+  # Upstream's signed-build workflows are kept byte-identical, so merges from upstream stay clean
+  .github/workflows/{latest,new_release,test,Upgrade_Directly____No_need_to_uninstall_the_previous_version}.yml:
+    ignore:
+      - 'SC2086'
+      - 'action-automatic-releases@latest" action is too old'
